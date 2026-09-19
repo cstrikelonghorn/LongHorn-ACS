@@ -1,10 +1,10 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "files": [
     {
-      "path": "ACS-Scanner-1.1.1-windows.exe",
-      "sha256": "fb2ffc1ff1ba19fbcf0efe71af2dcc67eccaeb4cec5be062d21a31c83feefd32",
-      "bytes": 4184576
+      "path": "ACS-Scanner-1.1.2-windows.exe",
+      "sha256": "a40370f390011473b0f97d18cd0b9336ab8148be0851d612feae0c322e4d857d",
+      "bytes": 4155904
     },
     {
       "path": "DOTNET-LICENSE.txt",

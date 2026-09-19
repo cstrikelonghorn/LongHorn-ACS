@@ -1,25 +1,25 @@
-# Verify ACS 1.1.1
+# Verify ACS 1.1.2
 
-Download only from [cstrikelonghorn/LongHorn-ACS Releases](https://github.com/cstrikelonghorn/LongHorn-ACS/releases). The release file is the single executable `ACS-Scanner-1.1.1-windows.exe`. The public repository contains release documentation; the scanner source remains private.
+Download only from [cstrikelonghorn/LongHorn-ACS Releases](https://github.com/cstrikelonghorn/LongHorn-ACS/releases). The release file is the single executable `ACS-Scanner-1.1.2-windows.exe`. The public repository contains release documentation; the scanner source remains private.
 
 ## Verify the exact file
 
 Download `CHECKSUMS.sha256` from the same tagged release and compare:
 
 ```powershell
-Get-FileHash .\ACS-Scanner-1.1.1-windows.exe -Algorithm SHA256
+Get-FileHash .\ACS-Scanner-1.1.2-windows.exe -Algorithm SHA256
 ```
 
-Expected SHA-256: `fb2ffc1ff1ba19fbcf0efe71af2dcc67eccaeb4cec5be062d21a31c83feefd32`
+Expected SHA-256: `a40370f390011473b0f97d18cd0b9336ab8148be0851d612feae0c322e4d857d`
 
 `FILE-MANIFEST.json` lists every release file with its size and hash. A matching checksum detects differences from the published file; it does not prove safety or protect you if the publisher's release account is compromised.
 
-Every report ACS uploads records the first 12 characters of this SHA-256 as its build fingerprint (`fb2ffc1ff1ba` for this release), so a report can always be traced to the exact executable that produced it.
+Every report ACS uploads records the first 12 characters of this SHA-256 as its build fingerprint (`a40370f39001` for this release), so a report can always be traced to the exact executable that produced it.
 
 ## Publisher signature
 
 ```powershell
-Get-AuthenticodeSignature .\ACS-Scanner-1.1.1-windows.exe
+Get-AuthenticodeSignature .\ACS-Scanner-1.1.2-windows.exe
 ```
 
 **This release is unsigned.** Expected status: `NotSigned`. No trusted publisher certificate was available during preparation. Signing and timestamping must occur before generating a future release's final checksums.

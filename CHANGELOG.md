@@ -8,6 +8,25 @@ All notable changes to LongHorn ACS are documented here. The format follows [Kee
 - README, docs (`FAQ`, `DOWNLOAD`, `ARCHITECTURE`, `DETECTION`, `DEPLOYMENT`) and community health files.
 - GitHub Actions CI (C# build + PHP lint/tests).
 
+## [1.1.2] - 2026-09-19
+
+### Removed
+- The three live-memory probes added in 1.1.1 - the PEB/kernel module path cross-check, the GoldSrc dispatch-table check and the in-memory cvar walk - and the six rules they reported. Measured against four live scans on four different clients with no cheat present (retail Steam with a verified signature, ESK, NextClient and RevEmu), they produced 131 to 138 findings each and a "Detected" verdict at 99% on every one. All three mistook WOW64 for tampering: a 32-bit game records `System32` in its module list while Windows maps the file out of `SysWOW64`, the 64-bit WOW64 thunk modules are absent from a 32-bit module list by design, and the dispatch-table check looked for its table in a module that does not hold it and then read past the end of what it found. `VALIDATION.md` has the measurement and the detail.
+
+### Changed
+- Reports already stored on a server drop the retired findings when they render, so an affected report corrects itself without being re-uploaded.
+
+## [1.1.1] - 2026-09-19
+
+### Added
+- Three live-memory probes (PEB/kernel module cross-verification, GoldSrc dispatch-table integrity, in-memory cvar traversal). **All three are withdrawn in 1.1.2**; see above.
+
+### Security
+- The signature database and the ReChecker resource list are no longer served to anonymous callers, the localhost bypass is fail-closed, report share links no longer derive from the scanner upload token, and public report downloads mask the player IP, HDD serial and device fingerprint.
+
+### Fixed
+- The overlay-window detector works again (it called an entry point 32-bit `user32.dll` does not export). The debug-register probe no longer writes past its buffer. The desktop launcher checks for .NET Framework 4.8, which the app actually uses, instead of a runtime it never loads.
+
 ## [1.1.0] - 2026-09-18
 
 Scanner 1.1.0 (sha256 `7fade053e82a466e01f72de6c72e302a3a5837b098230a1f2fa5f9d610557b13`).

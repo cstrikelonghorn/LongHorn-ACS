@@ -1,4 +1,22 @@
 {
   "scope": "Dependency inventory derived from .NET publish output; not an independent vulnerability scan",
-  "libraries": []
+  "libraries": [
+    {
+      "name": "ACScanner/1.1.2",
+      "type": "project"
+    },
+    {
+      "name": "Microsoft .NET Framework/4.8",
+      "type": "runtime",
+      "target": "net48-windows-x86"
+    },
+    {
+      "name": "System.Text.Json/8.0.5",
+      "type": "nuget-package"
+    },
+    {
+      "name": "Costura.Fody/5.7.0",
+      "type": "nuget-build-package"
+    }
+  ]
 }
