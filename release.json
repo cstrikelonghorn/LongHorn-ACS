@@ -1,20 +1,20 @@
 {
-  "version": "1.1.0",
-  "tag": "v1.1.0",
+  "version": "1.1.1",
+  "tag": "v1.1.1",
   "repository": "cstrikelonghorn/LongHorn-ACS",
-  "asset": "ACS-Scanner-1.1.0-windows.exe",
+  "asset": "ACS-Scanner-1.1.1-windows.exe",
   "assets": [
-    "ACS-Scanner-1.1.0-windows.exe",
+    "ACS-Scanner-1.1.1-windows.exe",
     "DOTNET-LICENSE.txt",
     "DOTNET-NOTICES.txt",
     "WINDOWSDESKTOP-LICENSE.txt"
   ],
-  "sha256": "7fade053e82a466e01f72de6c72e302a3a5837b098230a1f2fa5f9d610557b13",
-  "sizeBytes": 4139520,
-  "buildFingerprint": "7fade053e82a",
+  "sha256": "fb2ffc1ff1ba19fbcf0efe71af2dcc67eccaeb4cec5be062d21a31c83feefd32",
+  "sizeBytes": 4184576,
+  "buildFingerprint": "fb2ffc1ff1ba",
   "prerelease": false,
   "publisherSigning": "not-signed",
   "independentAudit": "not-performed",
   "antivirusAnalysis": "not-verified",
-  "preparedAt": "2026-09-18T00:00:00+00:00"
+  "preparedAt": "2026-09-19T20:29:43.887335+00:00"
 }
