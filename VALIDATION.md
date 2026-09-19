@@ -1,4 +1,4 @@
-# Developer validation — 1.1.2
+# Developer validation — 1.1.3
 
 Performed locally on 64-bit Windows, 2026-09-19, including the scanner's system probes run as a 32-bit process. These are maintainer-run checks, not an independent audit or malware certification.
 
@@ -32,6 +32,8 @@ Compiler warnings remain, chiefly nullable reference analysis and native structu
 Every finding came from those three probes, and nothing else in the scan agreed with them: a 100% false positive rate on every client family the scanner claims to support.
 
 All three mistook WOW64 for tampering. A 32-bit game process records `System32` in its module list while Windows maps the file out of `SysWOW64`, so every system DLL read as a spoofed path. The 64-bit WOW64 thunk modules, which are mapped into every 32-bit process and are by design absent from its 32-bit module list, read as stealth injection. The dispatch-table check looked for its table in a module that does not hold it, accepted the first run of pointers it found, and then read past the end of whatever it had landed on.
+
+The probes were removed in 1.1.2, and 1.1.3 carries the same scan code: 1.1.2 could not reach a report server because it was built with the wrong upload token, so the figures below are stated against the release that first removed them.
 
 All three probes and their six rules are removed in 1.1.2, and reports already stored on a server drop those findings when they render, so an affected report corrects itself without being re-uploaded. Cheat identification stays on evidence that compares against something authoritative rather than inferring from an assumed memory layout: verified memory signature matches, module code compared against the file on disk, unbacked executable memory, foreign modules and threads, drivers, and files, registry keys, mutexes and named pipes.
 

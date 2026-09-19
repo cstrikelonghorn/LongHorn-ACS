@@ -8,6 +8,11 @@ All notable changes to LongHorn ACS are documented here. The format follows [Kee
 - README, docs (`FAQ`, `DOWNLOAD`, `ARCHITECTURE`, `DETECTION`, `DEPLOYMENT`) and community health files.
 - GitHub Actions CI (C# build + PHP lint/tests).
 
+## [1.1.3] - 2026-09-19
+
+### Fixed
+- The 1.1.2 executable was built with an upload token the report server does not accept, so every scan stopped at "Downloading cheat database..." with `401 (Unauthorized)`. 1.1.3 is the same code rebuilt with a working token. The 1.1.2 GitHub release is marked pre-release and carries a warning; its server-side half was never affected.
+
 ## [1.1.2] - 2026-09-19
 
 ### Removed
