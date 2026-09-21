@@ -55,7 +55,7 @@ Every scan ends in a written disclosure: the signed report uploads automatically
 | 🧩 **Module integrity** | Engine code compared **byte-for-byte** against the file on disk — inline hooks, detours, mid-function patches, IAT and EAT hooks. |
 | 🧠 **Memory evidence** | Private executable regions that back no file on disk — the manual-map signature. |
 | 👁️ **External-cheat probes** | Processes holding read/write handles on the game, foreign threads, overlay windows. |
-| 📜 **Database policy** | Current server rules at each scan; exact administrator filename blacklists and verified content hashes. |
+| 📜 **Database policy** | Current server rules at each scan; [exact filenames from the detection database](DATABASE_POLICY.md), administrator overrides and verified content hashes. |
 | 🗂️ **Processes & drivers** | Running executable hashes and OS-reported driver inventory with signature state. |
 | 🎮 **Client recognition** | Steam, NextClient, GSClient, GoldClient, RevEmu/RevCrew, SmartSteamEmu, Goldberg — identified, not flagged. |
 | 🗃️ **Artifact corpus** | Historical hash context for review; prevalence alone does not certify a file as clean. |
