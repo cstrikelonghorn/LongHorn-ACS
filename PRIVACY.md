@@ -1,12 +1,12 @@
 # ACS privacy and data access
 
-Applies to ACS 1.1.3. Updated 2026-09-19.
+Applies to ACS 1.2.1. Updated 2026-09-21.
 
 ACS is an on-demand anti-cheat evidence scanner. Before each scan, the app shows the configured report destination and what the scan collects, and states that the report is uploaded automatically when the scan finishes. Choosing **Cancel** on that screen means nothing is scanned or sent. There is no second confirmation after the scan.
 
 ## Data inspected and included
 
-The scanner inspects the running Counter-Strike/GoldSrc process, loaded modules and their code integrity and signatures, executable memory, drivers, other running processes, game/config files, aliases, suspicious external handles/windows/threads, execution and download traces, and recent filesystem deletion traces. It briefly samples cursor and game-button state during scanning; it is not a general text-entry recorder.
+The standard scan inspects the running Counter-Strike/GoldSrc process, loaded modules and their code integrity and signatures, bounded executable memory, OS-reported drivers, other running processes, and supported unload records. It checks suspicious external handles and threads. Desktop downloads, browser history, game configuration sweeps and filesystem deletion history are outside this scan profile.
 
 For about two and a half seconds it also watches the game's own UDP traffic to identify the server the game is joined to. Only packet addresses, ports and counts are read; packet contents are neither inspected nor kept. Reading another program's live traffic requires administrator rights, so ACS asks for them when it starts.
 
@@ -16,7 +16,7 @@ Report fields can include player and Steam identifiers, machine name, a volume s
 
 The app downloads detection rules from the configured server when the scan starts, which exposes your IP address to that server. When the scan finishes, the report is uploaded to the destination shown before scanning, and a report link may open in your browser. The receiving server can record your IP address and correlate reports. Remote API endpoints must use HTTPS; localhost HTTP is allowed for development.
 
-This operator build contains its report destination and a scoped upload-access token so it works after download. Desktop users can extract that token, so it grants no administrative authority and is not device attestation. A separate `acp-settings.json` can override the destination. Never put an admin or server-telemetry secret into a public issue or repository.
+This build defaults to cslonghorn.com and obtains a temporary upload session from the server. This session does not attest that the client is trustworthy. A separate `acp-settings.json` can override the destination. No administrator credential is bundled. Never put an admin or server-telemetry secret into a public issue or repository.
 
 ## Access, retention and deletion
 

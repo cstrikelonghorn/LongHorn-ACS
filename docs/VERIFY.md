@@ -1,25 +1,25 @@
-# Verify ACS 1.1.3
+# Verify ACS 1.2.1
 
-Download only from [cstrikelonghorn/LongHorn-ACS Releases](https://github.com/cstrikelonghorn/LongHorn-ACS/releases). The release file is the single executable `ACS-Scanner-1.1.3-windows.exe`. The public repository contains release documentation; the scanner source remains private.
+Download only from [cstrikelonghorn/LongHorn-ACS Releases](https://github.com/cstrikelonghorn/LongHorn-ACS/releases). The release file is the single executable `ACScanner.exe`. The public repository contains release documentation; the scanner source remains private.
 
 ## Verify the exact file
 
 Download `CHECKSUMS.sha256` from the same tagged release and compare:
 
 ```powershell
-Get-FileHash .\ACS-Scanner-1.1.3-windows.exe -Algorithm SHA256
+Get-FileHash .\ACScanner.exe -Algorithm SHA256
 ```
 
-Expected SHA-256: `33cad12264c911526d0df744583c6a9c1f4cf52ef0dd5ee803649d6f174c924b`
+Expected SHA-256: `0f5c0141040b5ca0d80fc2a9ff303dd8cc8c725f01b9aa90f204b4382e8170f1`
 
 `FILE-MANIFEST.json` lists every release file with its size and hash. A matching checksum detects differences from the published file; it does not prove safety or protect you if the publisher's release account is compromised.
 
-Every report ACS uploads records the first 12 characters of this SHA-256 as its build fingerprint (`33cad12264c9` for this release), so a report can always be traced to the exact executable that produced it.
+Every report ACS uploads records the first 12 characters of this SHA-256 as its build fingerprint (`0f5c0141040b` for this release), so a report can always be traced to the exact executable that produced it.
 
 ## Publisher signature
 
 ```powershell
-Get-AuthenticodeSignature .\ACS-Scanner-1.1.3-windows.exe
+Get-AuthenticodeSignature .\ACScanner.exe
 ```
 
 **This release is unsigned.** Expected status: `NotSigned`. No trusted publisher certificate was available during preparation. Signing and timestamping must occur before generating a future release's final checksums.
